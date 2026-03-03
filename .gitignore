@@ -42,3 +42,7 @@ yarn-error.*
 
 # local module build output (e.g. expo-app-restart)
 **/modules/**/android/build
+
+# build artifacts
+scripts/builds/
+*.apk
