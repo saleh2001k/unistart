@@ -1,0 +1,47 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    // Strictness & Safety
+    "strict": true, // enable all strict flags
+    "noImplicitAny": true, // disallow implicit any
+    "noImplicitReturns": true, // require return in all code paths
+    "noImplicitThis": true, // catch unsafe this
+    "noUncheckedIndexedAccess": true, // better safety for indexed access
+    "noUnusedLocals": true, // flag unused locals
+    "noUnusedParameters": true, // flag unused parameters
+
+    // Incremental Builds
+    "incremental": true, // speeds up re-compiles
+    "tsBuildInfoFile": "./.tsbuildinfo", // info file
+
+    // Module & Output
+    "target": "esnext",
+    "module": "esnext",
+    "jsx": "react-native",
+
+    "moduleResolution": "bundler", // Metro resolver preferred by Expo
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+
+    // Path & Aliases
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@assets/*": ["./assets/*"],
+      "assets/*": ["./assets/*"],
+      "ui": ["./src/components/ui"],
+      "ui/*": ["./src/components/ui/*"]
+    },
+
+    // Types & Definitions
+    "typeRoots": ["./node_modules/@types", "./types"],
+
+    // Optional Decorators
+    "experimentalDecorators": true,
+
+    // Speed-ups
+    "skipLibCheck": true
+  },
+  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"],
+  "exclude": ["node_modules", "test/**/*"]
+}

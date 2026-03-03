@@ -1,0 +1,43 @@
+{
+  "common": {
+    "home": "الرئيسية",
+    "profile": "الملف الشخصي",
+    "settings": "الإعدادات",
+    "about": "حول",
+    "back": "رجوع",
+    "language": "اللغة",
+    "switchTo": "التبديل إلى {{lang}}"
+  },
+  "home": {
+    "themeLabel": "المظهر",
+    "title": "Unistyles 3 + Expo Router",
+    "subtitle": "تستخدم هذه الشاشة نظام تصميم مشترك يعمل بـ Unistyles. استخدم الزر أدناه للتبديل بين المظهر الفاتح والداكن.",
+    "switchTheme": "التبديل إلى مظهر {{theme}}",
+    "navTitle": "التنقل"
+  },
+  "profile": {
+    "title": "الملف الشخصي",
+    "name": "أحمد حسن",
+    "email": "ahmed.hassan@example.com",
+    "bio": "مطور برمجيات شغوف ببناء تجارب mobile رائعة.",
+    "memberSince": "عضو منذ 2024",
+    "editProfile": "تعديل الملف الشخصي"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "languageSection": "اللغة",
+    "languageDescription": "اختر لغة التطبيق المفضلة",
+    "english": "English",
+    "arabic": "العربية",
+    "notifications": "الإشعارات",
+    "notificationsDescription": "إدارة تفضيلات الإشعارات",
+    "privacy": "الخصوصية",
+    "privacyDescription": "التحكم في إعدادات الخصوصية"
+  },
+  "about": {
+    "title": "حول",
+    "appName": "Unistyles Expo App",
+    "version": "الإصدار",
+    "description": "تطبيق تجريبي يعرض Unistyles 3 و Expo Router ودعم RTL الكامل للإنجليزية والعربية."
+  }
+}

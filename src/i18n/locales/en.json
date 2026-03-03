@@ -1,0 +1,43 @@
+{
+  "common": {
+    "home": "Home",
+    "profile": "Profile",
+    "settings": "Settings",
+    "about": "About",
+    "back": "Back",
+    "language": "Language",
+    "switchTo": "Switch to {{lang}}"
+  },
+  "home": {
+    "themeLabel": "Theme",
+    "title": "Unistyles 3 + Expo Router",
+    "subtitle": "This screen uses a shared design system powered by Unistyles. Use the button below to switch between light and dark themes.",
+    "switchTheme": "Switch to {{theme}} theme",
+    "navTitle": "Navigate"
+  },
+  "profile": {
+    "title": "Profile",
+    "name": "Ahmed Hassan",
+    "email": "ahmed.hassan@example.com",
+    "bio": "Software developer passionate about building great mobile experiences.",
+    "memberSince": "Member since 2024",
+    "editProfile": "Edit Profile"
+  },
+  "settings": {
+    "title": "Settings",
+    "languageSection": "Language",
+    "languageDescription": "Choose your preferred app language",
+    "english": "English",
+    "arabic": "العربية",
+    "notifications": "Notifications",
+    "notificationsDescription": "Manage notification preferences",
+    "privacy": "Privacy",
+    "privacyDescription": "Control your privacy settings"
+  },
+  "about": {
+    "title": "About",
+    "appName": "Unistyles Expo App",
+    "version": "Version",
+    "description": "A demo app showcasing Unistyles 3, Expo Router, and full RTL support for English and Arabic."
+  }
+}

@@ -1,0 +1,44 @@
+#!/bin/bash
+# This script automates the Android APK build process:
+# 1. Builds a release APK
+# 2. Stores it in a builds directory with unique build number
+
+# Initialize working directories
+SCRIPT_DIR=$(dirname "$0")
+ANDROID_DIR=$(realpath ./android)
+BUILDS_DIR="$SCRIPT_DIR/builds"
+
+# Generate a random build number
+BUILD_NUMBER=$(date +%Y%m%d%H%M%S)
+
+# Create builds directory if it doesn't exist
+mkdir -p "$BUILDS_DIR"
+
+# Log working directories for debugging
+echo "Script is located in: $SCRIPT_DIR"
+echo "Android project directory is: $ANDROID_DIR"
+echo "Builds directory is: $BUILDS_DIR"
+
+# Build the release APK using Gradle (--no-daemon avoids stale/low-memory daemon)
+./android/gradlew assembleRelease -p ./android --no-daemon
+
+# Locate the generated APK file
+APK_PATH=$(find ./android -type f -name "app-release.apk")
+
+# Verify build success
+if [ -z "$APK_PATH" ]; then
+  echo "APK file not found."
+  exit 1
+fi
+
+# Move APK to builds directory with build number
+NEW_APK_PATH="$BUILDS_DIR/internal-operation-app-$BUILD_NUMBER.apk"
+mv "$APK_PATH" "$NEW_APK_PATH"
+
+if [ $? -eq 0 ]; then
+  echo "APK moved to $NEW_APK_PATH successfully."
+  echo "Build completed successfully. APK is available at: $NEW_APK_PATH"
+else
+  echo "Failed to move APK."
+  exit 1
+fi

@@ -1,0 +1,91 @@
+---
+alwaysApply: false
+---
+
+# React Native List and State Rules
+
+## 1. Never use useState in parent components for list/selection state
+
+**Rationale:**
+
+- Local state-heavy parents re-render on every list/selection change, which can re-render the entire list and hurt performance.
+- Prefer moving list or selection state into: an **external store + useSyncExternalStore**, a dedicated child, context, or reducer.
+
+**Preferred: external store + useSyncExternalStore**
+
+When multiple children need to read or update the same state (e.g. “which items are selected”), use an external store and subscribe with `useSyncExternalStore` so only the components that need that state re-render. The parent does not hold the state and does not re-render on every toggle.
+
+Example pattern (see `OffHireScreen.tsx`):
+
+- **External store:** `createSelectionStore()` with `subscribe`, `isSelected(id)`, `toggle(id)`, `toggleAll(ids)`, `getSelectedIds()`, etc.
+- **Hooks in children only:** `useItemSelected(id)`, `useSelectedCount()`, `useAllSelectedForIds(ids)` each use `useSyncExternalStore(store.subscribe, () => store.getSnapshot(), ...)`.
+- **Parent** never calls `useState` for selection; it only renders list and children. Children (e.g. `OffHireItemCheckbox`, `SelectAllRow`, `ArrangeCollectionButton`) subscribe to the store and re-render when their slice of state changes.
+
+```typescript
+// ✅ Good: store + useSyncExternalStore in children
+const useItemSelected = (id: string) =>
+  useSyncExternalStore(selectionStore.subscribe, () => selectionStore.isSelected(id));
+const useSelectedCount = () =>
+  useSyncExternalStore(selectionStore.subscribe, () => selectionStore.getSelectedIds().size, () => 0);
+
+// Child uses the hook; parent does not hold selection state
+const OffHireItemCheckbox = memo(function OffHireItemCheckbox({ id }) {
+  const isSelected = useItemSelected(id);
+  const handleToggle = useCallback(() => selectionStore.toggle(id), [id]);
+  return <SpeedyCheckbox checked={isSelected} onChange={handleToggle} />;
+});
+```
+
+```typescript
+// ❌ Avoid: useState in parent for selection
+const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+// Parent re-renders on every toggle; entire list can re-render.
+```
+
+---
+
+## 2. Prefer extracting components and moving logic into the child
+
+**Rationale:**
+
+- If the parent only holds state or logic to pass props down to a **single** child, the parent re-renders whenever that state changes.
+- Moving that logic into the child limits re-renders to the child and keeps the parent simpler.
+
+**Rule:** Prefer destructuring/extracting a child component and putting the needed logic (and hooks) inside that child. The parent should pass minimal props (e.g. callbacks) and let the child read its own data (e.g. from the store).
+
+Example: **ArrangeCollectionButton**
+
+- **❌ Avoid:** Parent calls `useSelectedCount()`, then renders `<SpeedyButton disabled={selectedCount === 0} ... />`. Parent re-renders whenever selection count changes.
+- **✅ Good:** Child `ArrangeCollectionButton` calls `useSelectedCount()` internally. Parent only renders `<ArrangeCollectionButton onPress={handleArrangeCollection} />` and does not re-render on selection changes.
+
+```typescript
+// ✅ Good: child owns the logic
+const ArrangeCollectionButton = memo(function ArrangeCollectionButton({ onPress }: { onPress: () => void }) {
+  const selectedCount = useSelectedCount();
+  return (
+    <SpeedyButton
+      title="ARRANGE COLLECTION"
+      variant="primary"
+      fullWidth
+      disabled={selectedCount === 0}
+      onPress={onPress}
+    />
+  );
+});
+
+// Parent stays dumb
+<ArrangeCollectionButton onPress={handleArrangeCollection} />
+```
+
+Apply the same idea elsewhere: if the parent would use a hook only to pass a value or derived value to one child, move the hook into that child and render a small, focused component.
+
+---
+
+## 3. Never use Array.map in render for lists — use FlatList (or FlashList)
+
+**Rationale:**
+
+- FlatList/FlashList provide virtualization and better performance.
+- Avoid `ScrollView` + `items.map()` for lists; use FlatList (or FlashList) with `data` and `renderItem`.
+
+**Rule:** Do not use `{items.map(...)}` in render for list content. Use `<FlatList data={items} renderItem={...} />` or `<FlashList ... />` instead.
