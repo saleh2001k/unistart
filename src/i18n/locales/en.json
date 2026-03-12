@@ -6,7 +6,8 @@
     "about": "About",
     "back": "Back",
     "language": "Language",
-    "switchTo": "Switch to {{lang}}"
+    "switchTo": "Switch to {{lang}}",
+    "theme": "Theme"
   },
   "home": {
     "themeLabel": "Theme",
@@ -39,5 +40,28 @@
     "appName": "Unistyles Expo App",
     "version": "Version",
     "description": "A demo app showcasing Unistyles 3, Expo Router, and full RTL support for English and Arabic."
+  },
+  "theme": {
+    "title": "Appearance",
+    "mode": "Mode",
+    "light": "Light",
+    "dark": "Dark",
+    "colorTemplates": "Color Templates",
+    "fontFamily": "Font Family",
+    "accessibility": "Accessibility",
+    "reduceMotion": "Reduce Motion",
+    "reduceMotionDesc": "Skip animation when switching themes",
+    "fontSystem": "System",
+    "fontInter": "Inter",
+    "fontPoppins": "Poppins",
+    "fontCairo": "Cairo",
+    "fontTajawal": "Tajawal",
+    "templateDefault": "Default",
+    "templateOcean": "Ocean",
+    "templateForest": "Forest",
+    "templateSunset": "Sunset",
+    "templateLavender": "Lavender",
+    "templateRose": "Rose",
+    "templateEmber": "Ember"
   }
 }

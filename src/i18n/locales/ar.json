@@ -6,7 +6,8 @@
     "about": "حول",
     "back": "رجوع",
     "language": "اللغة",
-    "switchTo": "التبديل إلى {{lang}}"
+    "switchTo": "التبديل إلى {{lang}}",
+    "theme": "المظهر"
   },
   "home": {
     "themeLabel": "المظهر",
@@ -39,5 +40,28 @@
     "appName": "Unistyles Expo App",
     "version": "الإصدار",
     "description": "تطبيق تجريبي يعرض Unistyles 3 و Expo Router ودعم RTL الكامل للإنجليزية والعربية."
+  },
+  "theme": {
+    "title": "المظهر",
+    "mode": "الوضع",
+    "light": "فاتح",
+    "dark": "داكن",
+    "colorTemplates": "قوالب الألوان",
+    "fontFamily": "نوع الخط",
+    "accessibility": "إمكانية الوصول",
+    "reduceMotion": "تقليل الحركة",
+    "reduceMotionDesc": "تخطي الرسوم المتحركة عند تبديل المظهر",
+    "fontSystem": "النظام",
+    "fontInter": "إنتر",
+    "fontPoppins": "بوبينز",
+    "fontCairo": "القاهرة",
+    "fontTajawal": "تجوال",
+    "templateDefault": "افتراضي",
+    "templateOcean": "المحيط",
+    "templateForest": "الغابة",
+    "templateSunset": "الغروب",
+    "templateLavender": "اللافندر",
+    "templateRose": "الوردي",
+    "templateEmber": "الجمر"
   }
 }

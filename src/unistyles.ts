@@ -11,13 +11,7 @@ import { StyleSheet } from 'react-native-unistyles';
 
 import { storage, STORAGE_KEYS } from './store/storage';
 import { breakpoints, createThemes } from './theme';
-
-// Create themes with default font scale initially
-const themes = createThemes();
-
-// Declare the Unistyles module types
-type AppBreakpoints = typeof breakpoints;
-type AppThemes = typeof themes;
+import { getColorTemplate } from './theme/colorTemplates';
 
 // Get stored theme preference from MMKV
 const getStoredThemeMode = (): 'light' | 'dark' | 'system' => {
@@ -38,7 +32,42 @@ const getStoredThemeMode = (): 'light' | 'dark' | 'system' => {
   return 'system'; // Default to system theme
 };
 
+// Get stored color template palette
+const getStoredPalette = () => {
+  try {
+    const templateId = storage.getString(STORAGE_KEYS.COLOR_TEMPLATE);
+    if (templateId && templateId !== 'default') {
+      return getColorTemplate(templateId).palette;
+    }
+  } catch {
+    // fall back to default
+  }
+  return undefined;
+};
+
+// Get stored font family string
+const getStoredFontFamilyString = (): string | undefined => {
+  try {
+    const key = storage.getString(STORAGE_KEYS.FONT_FAMILY);
+    if (key === 'inter') return 'Inter';
+    if (key === 'poppins') return 'Poppins';
+  } catch {
+    // fall back to default
+  }
+  return undefined;
+};
+
 const storedThemeMode = getStoredThemeMode();
+
+// Build themes with stored palette and font overrides applied at startup (no flash)
+const themes = createThemes({
+  palette: getStoredPalette(),
+  fontFamily: getStoredFontFamilyString(),
+});
+
+// Declare the Unistyles module types
+type AppBreakpoints = typeof breakpoints;
+type AppThemes = typeof themes;
 
 // Get the initial theme for web (adaptiveThemes has timing issues on web)
 const getWebInitialTheme = (): 'light' | 'dark' => {

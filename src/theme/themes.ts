@@ -5,11 +5,28 @@
  * Each theme provides semantic color mappings and component-specific styles.
  */
 
+import type { PrimaryPalette } from './colorTemplates';
 import { borderRadius, colors, shadows, spacing, typography } from './tokens';
 
 // Base theme structure that all themes extend
-const createBaseTheme = () => ({
-  typography,
+const createBaseTheme = (fontFamily?: string) => ({
+  typography: fontFamily
+    ? {
+        ...typography,
+        fontFamily: {
+          ...typography.fontFamily,
+          primary: fontFamily,
+        },
+        heading: {
+          h1: { ...typography.heading.h1, fontFamily },
+          h2: { ...typography.heading.h2, fontFamily },
+          h3: { ...typography.heading.h3, fontFamily },
+          h4: { ...typography.heading.h4, fontFamily },
+          h5: { ...typography.heading.h5, fontFamily },
+          h6: { ...typography.heading.h6, fontFamily },
+        },
+      }
+    : typography,
   spacing,
   borderRadius,
   shadows,
@@ -48,15 +65,22 @@ const createBaseTheme = () => ({
   },
 });
 
+export type ThemeOptions = {
+  palette?: PrimaryPalette;
+  fontFamily?: string;
+};
+
 // Light theme factory
-export const createLightTheme = () =>
-  ({
-    ...createBaseTheme(),
+export const createLightTheme = (options?: ThemeOptions) => {
+  const p = options?.palette ?? null;
+
+  return {
+    ...createBaseTheme(options?.fontFamily),
     colors: {
       // Background colors
       background: {
         primary: colors.background.default,
-        secondary: colors.primary.lightest,
+        secondary: p ? p.lightest : colors.primary.lightest,
         tertiary: colors.gray[100],
         elevated: colors.white,
         overlay: 'rgba(0, 0, 0, 0.5)',
@@ -67,9 +91,9 @@ export const createLightTheme = () =>
       // Surface colors
       surface: {
         primary: colors.white,
-        secondary: colors.primary.lightest,
+        secondary: p ? p.lightest : colors.primary.lightest,
         tertiary: colors.gray[100],
-        accent: colors.primary.lighter,
+        accent: p ? p.lighter : colors.primary.lighter,
         error: colors.red.lightest,
         warning: colors.orange.lightest,
         success: colors.green.lightest,
@@ -82,7 +106,7 @@ export const createLightTheme = () =>
         primary2: colors.text.primary2,
         secondary: colors.text.secondary,
         secondary2: colors.text.secondary2,
-        additional: colors.text.additional,
+        additional: p ? p.dark : colors.text.additional,
         tertiary: colors.gray[500],
         disabled: colors.gray[400],
         inverse: colors.text.primary,
@@ -96,9 +120,9 @@ export const createLightTheme = () =>
       },
 
       button: {
-        primary: colors.button.primary,
-        primaryPressed: colors.button.primaryPressed,
-        primaryButtonStroke: colors.button.primaryButtonStroke,
+        primary: p ? p.primary : colors.button.primary,
+        primaryPressed: p ? p.dark : colors.button.primaryPressed,
+        primaryButtonStroke: p ? p.dark : colors.button.primaryButtonStroke,
         primaryText: colors.button.primaryText,
         disabled: colors.button.disabled,
         disabledText: colors.button.disabledText,
@@ -113,7 +137,7 @@ export const createLightTheme = () =>
         primary: colors.line.border,
         secondary: colors.line.divider,
         divider: colors.line.divider,
-        accent: colors.primary.light,
+        accent: p ? p.light : colors.primary.light,
         error: colors.red.light,
         warning: colors.orange.light,
         success: colors.green.light,
@@ -123,9 +147,9 @@ export const createLightTheme = () =>
       // Interactive colors
       interactive: {
         primary: {
-          default: colors.primary.primary,
-          hover: colors.primary.dark,
-          pressed: colors.primary.dark,
+          default: p ? p.primary : colors.primary.primary,
+          hover: p ? p.dark : colors.primary.dark,
+          pressed: p ? p.dark : colors.primary.dark,
           disabled: colors.gray[300],
         },
         secondary: {
@@ -163,12 +187,15 @@ export const createLightTheme = () =>
       // Raw color tokens for direct access
       raw: colors,
     },
-  }) as const;
+  } as const;
+};
 
 // Dark theme factory
-export const createDarkTheme = () =>
-  ({
-    ...createBaseTheme(),
+export const createDarkTheme = (options?: ThemeOptions) => {
+  const p = options?.palette ?? null;
+
+  return {
+    ...createBaseTheme(options?.fontFamily),
     colors: {
       // Background colors
       background: {
@@ -203,7 +230,7 @@ export const createDarkTheme = () =>
         tertiary: colors.gray[400],
         disabled: colors.gray[500],
         inverse: colors.text.primary2,
-        accent: colors.primary.primary,
+        accent: p ? p.primary : colors.primary.primary,
         error: colors.red.light,
         warning: colors.orange.light,
         success: colors.green.light,
@@ -211,10 +238,11 @@ export const createDarkTheme = () =>
         white: colors.white,
         black: colors.black,
       },
+
       button: {
-        primary: colors.button.primaryDark,
-        primaryPressed: colors.button.primaryDark,
-        primaryButtonStroke: colors.button.primaryButtonStroke,
+        primary: p ? p.dark : colors.button.primaryDark,
+        primaryPressed: p ? p.dark : colors.button.primaryDark,
+        primaryButtonStroke: p ? p.dark : colors.button.primaryButtonStroke,
         primaryText: colors.button.primaryText,
         disabled: colors.button.disabled,
         disabledText: colors.button.disabledText,
@@ -229,7 +257,7 @@ export const createDarkTheme = () =>
         primary: colors.line.borderDark,
         secondary: colors.line.dividerDark,
         divider: colors.line.dividerDark,
-        accent: colors.primary.primary,
+        accent: p ? p.primary : colors.primary.primary,
         error: colors.red.primary,
         warning: colors.orange.primary,
         success: colors.green.primary,
@@ -239,9 +267,9 @@ export const createDarkTheme = () =>
       // Interactive colors
       interactive: {
         primary: {
-          default: colors.primary.primary,
-          hover: colors.primary.dark,
-          pressed: colors.primary.dark,
+          default: p ? p.primary : colors.primary.primary,
+          hover: p ? p.dark : colors.primary.dark,
+          pressed: p ? p.dark : colors.primary.dark,
           disabled: colors.gray[600],
         },
         secondary: {
@@ -279,15 +307,17 @@ export const createDarkTheme = () =>
       // Raw color tokens for direct access
       raw: colors,
     },
-  }) as const;
+  } as const;
+};
+
 // Default themes (backward compatibility)
 export const lightTheme = createLightTheme();
 export const darkTheme = createDarkTheme();
 
 // Export all themes
-export const createThemes = () => ({
-  light: createLightTheme(),
-  dark: createDarkTheme(),
+export const createThemes = (options?: ThemeOptions) => ({
+  light: createLightTheme(options),
+  dark: createDarkTheme(options),
 });
 
 // Default themes object

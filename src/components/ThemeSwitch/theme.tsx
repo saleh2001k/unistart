@@ -19,6 +19,7 @@ import React, {
 import { Dimensions, PixelRatio, StyleSheet, View } from 'react-native';
 import { useSharedValue, withTiming } from 'react-native-reanimated';
 
+import { getStoredReduceMotion } from '../../store/themePreferences';
 import {
   DEFAULT_ANIMATION_DURATION,
   DEFAULT_ANIMATION_TYPE,
@@ -86,6 +87,14 @@ export const ThemeSwitcher = forwardRef<ThemeSwitcherRef, ThemeSwitcherProps>(
       touchX?: T,
       touchY?: U,
     ): Promise<void> => {
+      // Reduce motion: skip animation entirely, switch theme instantly
+      if (getStoredReduceMotion()) {
+        const newTheme: ThemeMode =
+          theme === ThemeMode.Dark ? ThemeMode.Light : ThemeMode.Dark;
+        onThemeChange(newTheme);
+        return;
+      }
+
       if (isAnimatingRef.current) {
         // Queue the most recent request — only the latest is kept
         pendingAnimationRef.current = { touchX, touchY };

@@ -7,8 +7,13 @@
 
 export const fonts = {
   // Primary font families
+  inter: 'Inter',
   poppins: 'Poppins',
   sfProDisplay: 'SF Pro Display',
+
+  // Arabic font families
+  cairo: 'Cairo',
+  tajawal: 'Tajawal',
 
   // System fallbacks
   system:

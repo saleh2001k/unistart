@@ -1,8 +1,11 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 import '../i18n/rtl'; // Must be first: sets I18nManager before any component mounts
 import '../i18n/i18n';
 import '../unistyles';
 
+import { useFonts } from 'expo-font';
 import { Stack, useRouter } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect } from 'react';
 import { View } from 'react-native';
@@ -18,6 +21,8 @@ import { ThemeProvider } from '../components/ThemeSwitch/context';
 import type { ThemeMode } from '../components/ThemeSwitch/types';
 import { LanguageProvider, useLanguage } from '../contexts/LanguageContext';
 import { storage, STORAGE_KEYS } from '../store/storage';
+
+SplashScreen.preventAutoHideAsync();
 
 const initialTheme = (UnistylesRuntime.themeName ?? 'light') as ThemeMode;
 
@@ -56,7 +61,7 @@ function RootLayoutContent(): React.JSX.Element {
         router.push(pendingPath as any);
       }
     }
-  }, []);
+  }, [router]);
 
   return (
     <View style={[styles.content, { direction }]}>
@@ -83,6 +88,28 @@ const SystemBarsComponent = () => {
 };
 
 export default function RootLayout(): React.JSX.Element {
+  const [fontsLoaded, fontError] = useFonts({
+    'Inter-Regular': require('../../assets/fonts/Inter-Regular.ttf'),
+    'Inter-Bold': require('../../assets/fonts/Inter-Bold.ttf'),
+    'Poppins-Regular': require('../../assets/fonts/Poppins-Regular.ttf'),
+    'Poppins-Bold': require('../../assets/fonts/Poppins-Bold.ttf'),
+    'Cairo-Regular': require('../../assets/fonts/Cairo-Regular.ttf'),
+    'Cairo-Bold': require('../../assets/fonts/Cairo-Bold.ttf'),
+    'Tajawal-Regular': require('../../assets/fonts/Tajawal-Regular.ttf'),
+    'Tajawal-Bold': require('../../assets/fonts/Tajawal-Bold.ttf'),
+  });
+
+  useEffect(() => {
+    // Hide splash whether fonts loaded successfully or failed — never stay stuck
+    if (fontsLoaded || fontError) {
+      SplashScreen.hideAsync();
+    }
+  }, [fontsLoaded, fontError]);
+
+  if (!fontsLoaded && !fontError) {
+    return <View style={styles.container} />;
+  }
+
   return (
     <LanguageProvider>
       <View style={styles.container}>

@@ -113,6 +113,11 @@ export default function HomeScreen(): React.JSX.Element {
                 <ThemedText type="link">Gallery</ThemedText>
               </Pressable>
             </Link>
+            <Link href="/theme" asChild>
+              <Pressable style={styles.navLink}>
+                <ThemedText type="link">{t('common.theme')}</ThemedText>
+              </Pressable>
+            </Link>
           </View>
         </View>
       </View>
